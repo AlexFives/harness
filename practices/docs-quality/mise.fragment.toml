@@ -1,0 +1,5 @@
+[tools]
+rumdl = "0.3.6"
+lychee = "0.24.2"
+vale = "3.28.1"
+

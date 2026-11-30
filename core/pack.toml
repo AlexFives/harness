@@ -1,0 +1,4 @@
+[pack]
+id = "core"
+kind = "core"
+description = "Development process: spec, contract, test, checks."

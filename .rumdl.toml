@@ -1,0 +1,2 @@
+# Pack files are composition fragments, not standalone documents.
+disable = ["MD013", "MD041"]

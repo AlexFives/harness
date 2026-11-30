@@ -1,0 +1,7 @@
+[pack]
+id = "spec-driven"
+kind = "practice"
+description = "Spec before implementation: docs/specs structure, acceptance, and style checks."
+
+[install]
+files = ["files"]

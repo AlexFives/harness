@@ -1,0 +1,72 @@
+[tasks."python:fmt"]
+description = "Format Python code"
+run = "uv run ruff format ."
+
+[tasks."python:fmt:check"]
+description = "Check Python formatting"
+run = "uv run ruff format --check ."
+
+[tasks."python:lint"]
+description = "Run Ruff"
+run = "uv run ruff check ."
+
+[tasks."python:typecheck"]
+description = "Check types with ty"
+run = "uv run ty check --error-on-warning"
+
+[tasks."python:typecheck:basedpyright"]
+description = "Check types with basedpyright"
+run = "uv run basedpyright"
+
+[tasks."python:test"]
+description = "Run unit tests"
+run = "uv run pytest"
+
+[tasks."python:coverage"]
+description = "Run tests with branch coverage of at least 90%"
+run = "uv run pytest --cov --cov-branch --cov-fail-under=90"
+
+[tasks."python:mutation"]
+description = "Run a mutation run"
+run = ["uv run mutmut run", "uv run python scripts/check_mutation_score.py"]
+
+[tasks."python:mutation:report"]
+description = "Show mutation results"
+run = "uv run mutmut results"
+
+[tasks."python:check:boundaries"]
+description = "Check Result and exception boundaries with ast-grep"
+run = "ast-grep scan --config sgconfig.yml src"
+
+[tasks."python:check:tests"]
+description = "Check every test case description with ast-grep"
+run = "ast-grep scan --config sgconfig.yml tests"
+
+[tasks."python:complexity"]
+description = "Check cyclomatic complexity with xenon"
+run = "uv run xenon --max-absolute B --max-average A src"
+
+[tasks."python:complexity:report"]
+description = "Show the radon report on complexity and maintainability"
+run = [
+    "uv run radon cc --show-complexity --average --total src",
+    "uv run radon mi --show src",
+]
+
+[tasks."python:build"]
+description = "Build the package"
+run = "uv build"
+
+[tasks."python:check"]
+description = "Check the Python project"
+depends = ["python:coverage"]
+run = [
+    "uv lock --check",
+    "uv run ruff format --check .",
+    "uv run ruff check .",
+    "uv run ty check --error-on-warning",
+    "ast-grep scan --config sgconfig.yml src",
+    "ast-grep scan --config sgconfig.yml tests",
+    "uv run xenon --max-absolute B --max-average A src",
+    "uv run deptry . --extend-exclude mutants",
+]

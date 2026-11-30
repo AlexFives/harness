@@ -1,0 +1,18 @@
+id: python-test-case-docstring-fields
+language: Python
+severity: error
+message: "Test case docstring: a short description, Entity, Given, Input, Then, Side effects — non-empty fields in this order, no extra lines."
+files:
+  - "tests/**"
+rule:
+  all:
+    - matches: python-test-case
+    - has:
+        field: body
+        has:
+          nthChild: 1
+          kind: expression_statement
+          has:
+            kind: string
+            not:
+              regex: '(?s)^[A-Za-z]*("""|\x27\x27\x27)\s*\S[^\n]*\n\s*\n\s*Entity:[ \t]*\S[^\n]*\n\s*Given:[ \t]*\S[^\n]*\n\s*Input:[ \t]*\S[^\n]*\n\s*Then:[ \t]*\S[^\n]*\n\s*Side effects:[ \t]*\S[^\n]*\n?\s*("""|\x27\x27\x27)$'

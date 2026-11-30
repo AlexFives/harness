@@ -1,0 +1,14 @@
+id: python-ty-ignore-outside-boundary
+language: Python
+severity: error
+message: "# ty: ignore is allowed only in adapters for poorly typed libraries."
+files:
+  - "src/**"
+ignores:
+  - "src/**/adapters/**"
+  - "src/**/infrastructure/**"
+  - "src/**/main.py"
+  - "src/**/__main__.py"
+rule:
+  kind: comment
+  regex: "#\\s*ty:\\s*ignore"

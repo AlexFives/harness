@@ -1,0 +1,7 @@
+packs = ["spec-driven", "docs-quality", "testing"]
+
+[[targets]]
+dir = "."
+direction = "library"
+language = "python"
+

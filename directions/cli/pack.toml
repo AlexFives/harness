@@ -1,0 +1,4 @@
+[pack]
+id = "cli"
+kind = "direction"
+description = "CLI and utility scripts: commands, streams, exit codes, and configuration."

@@ -1,0 +1,7 @@
+[pack]
+id = "rust"
+kind = "language"
+description = "Rust: Cargo workspace, errors, async, rustdoc, and strict checks."
+
+[checks]
+tasks = ["rust:check"]

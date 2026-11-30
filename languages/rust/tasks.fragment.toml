@@ -1,0 +1,28 @@
+[tasks."rust:fmt"]
+description = "Format Rust code"
+run = "cargo fmt --all"
+
+[tasks."rust:fmt:check"]
+description = "Check Rust formatting"
+run = "cargo fmt --all -- --check"
+
+[tasks."rust:clippy"]
+description = "Run Clippy without warnings"
+run = "cargo clippy --locked --workspace --all-targets --all-features --no-deps -- -D warnings"
+
+[tasks."rust:test"]
+description = "Run Rust workspace tests"
+run = "cargo test --locked --workspace"
+
+[tasks."rust:build"]
+description = "Build the Rust workspace"
+run = "cargo build --locked --workspace"
+
+[tasks."rust:check"]
+description = "Check Rust formatting, lints, dependencies, and tests"
+depends = ["rust:test"]
+run = [
+    "cargo fmt --all -- --check",
+    "cargo clippy --locked --workspace --all-targets --all-features --no-deps -- -D warnings",
+    "cargo machete --skip-target-dir",
+]

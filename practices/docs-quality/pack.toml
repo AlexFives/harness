@@ -1,0 +1,8 @@
+[pack]
+id = "docs-quality"
+kind = "practice"
+description = "Documentation checks: Markdown structure, style, and links."
+
+[checks]
+tasks = ["docs:check"]
+

@@ -1,0 +1,7 @@
+packs = ["spec-driven", "contract-first", "docs-quality"]
+
+[[targets]]
+dir = "frontend"
+direction = "frontend"
+language = "typescript"
+

@@ -1,0 +1,19 @@
+[tasks."ts:fmt"]
+description = "Format the TypeScript package"
+run = "pnpm --dir {{dir}} run fmt"
+
+[tasks."ts:fmt:check"]
+description = "Check TypeScript package formatting"
+run = "pnpm --dir {{dir}} run fmt --check"
+
+[tasks."ts:test"]
+description = "Run TypeScript package unit tests"
+run = "pnpm --dir {{dir}} run test"
+
+[tasks."ts:build"]
+description = "Build the TypeScript package"
+run = "pnpm --dir {{dir}} run build"
+
+[tasks."ts:check"]
+description = "Check types, lints, formatting, tests, and unused code"
+run = "pnpm --dir {{dir}} run check"

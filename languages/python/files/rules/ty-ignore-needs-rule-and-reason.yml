@@ -1,0 +1,15 @@
+id: python-ty-ignore-needs-rule-and-reason
+language: Python
+severity: error
+message: "State the rule and the reason: # ty: ignore[rule]  # reason."
+files:
+  - "src/**/adapters/**"
+  - "src/**/infrastructure/**"
+  - "src/**/main.py"
+  - "src/**/__main__.py"
+rule:
+  all:
+    - kind: comment
+    - regex: "#\\s*ty:\\s*ignore"
+    - not:
+        regex: "#\\s*ty:\\s*ignore\\[[a-z0-9-]+\\]\\s+#\\s+\\S"

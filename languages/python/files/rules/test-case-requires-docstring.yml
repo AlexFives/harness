@@ -1,0 +1,17 @@
+id: python-test-case-requires-docstring
+language: Python
+severity: error
+message: "A test case starts with a docstring: a short description, Entity, Given, Input, Then, Side effects."
+files:
+  - "tests/**"
+rule:
+  all:
+    - matches: python-test-case
+    - not:
+        has:
+          field: body
+          has:
+            nthChild: 1
+            kind: expression_statement
+            has:
+              kind: string

@@ -1,0 +1,4 @@
+[pack]
+id = "observability-metrics"
+kind = "practice"
+description = "Metrics: names with units, a minimum signal set, and bounded cardinality."

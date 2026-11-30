@@ -1,0 +1,13 @@
+id: python-no-base-exception-catch
+language: Python
+severity: error
+message: "Do not catch BaseException or CancelledError."
+rule:
+  kind: except_clause
+  has:
+    stopBy: end
+    any:
+      - kind: identifier
+        regex: "^BaseException$"
+      - kind: identifier
+        regex: "^CancelledError$"

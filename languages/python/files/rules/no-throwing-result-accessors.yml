@@ -1,0 +1,10 @@
+id: python-no-throwing-result-accessors
+language: Python
+severity: error
+message: "unwrap() and failure() raise; analyze the Result with match or return value_or."
+files:
+  - "src/**"
+rule:
+  any:
+    - pattern: $OBJ.unwrap()
+    - pattern: $OBJ.failure()

@@ -1,0 +1,5 @@
+[tools]
+"npm:@redocly/cli" = "2.83.0"
+"cargo:oas3-gen" = { version = "0.29.0", install_env = { RUSTUP_TOOLCHAIN = "1.100.0" } }
+buf = "1.75.0"
+

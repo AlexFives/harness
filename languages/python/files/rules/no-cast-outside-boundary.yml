@@ -1,0 +1,15 @@
+id: python-no-cast-outside-boundary
+language: Python
+severity: error
+message: "cast is allowed only in adapters for poorly typed libraries, with a reason in a comment."
+files:
+  - "src/**"
+ignores:
+  - "src/**/adapters/**"
+  - "src/**/infrastructure/**"
+  - "src/**/main.py"
+  - "src/**/__main__.py"
+rule:
+  any:
+    - pattern: cast($$$ARGS)
+    - pattern: typing.cast($$$ARGS)

@@ -1,0 +1,8 @@
+id: python-test-case
+language: Python
+rule:
+  all:
+    - kind: function_definition
+    - has:
+        field: name
+        regex: "^test_"

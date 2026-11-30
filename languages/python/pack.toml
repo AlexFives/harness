@@ -1,0 +1,10 @@
+[pack]
+id = "python"
+kind = "language"
+description = "Python 3.12+: uv, ruff, ty, returns, ast-grep, and pytest with coverage."
+
+[checks]
+tasks = ["python:check"]
+
+[install]
+files = ["files"]

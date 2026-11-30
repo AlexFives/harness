@@ -1,0 +1,10 @@
+id: python-no-raise-outside-boundary
+language: Python
+severity: error
+message: "raise is allowed only in adapters/, infrastructure/, and main.py; return Err."
+note: The domain and application return Result; exceptions are translated at the boundary.
+files:
+  - "src/**/domain/**"
+  - "src/**/application/**"
+rule:
+  kind: raise_statement

@@ -1,0 +1,7 @@
+[tasks."contract:generate"]
+description = "Generate contract artifacts"
+run = "sh contracts/generate.sh"
+
+[tasks."contract:check"]
+description = "Check the contract and generation freshness"
+run = "sh contracts/generate.sh --check"

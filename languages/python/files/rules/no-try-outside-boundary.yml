@@ -1,0 +1,10 @@
+id: python-no-try-outside-boundary
+language: Python
+severity: error
+message: "try is allowed only in adapters/, infrastructure/, and main.py; translate the exception into Err at the boundary."
+note: Inside the domain and application an error is returned as a value, not caught.
+files:
+  - "src/**/domain/**"
+  - "src/**/application/**"
+rule:
+  kind: try_statement

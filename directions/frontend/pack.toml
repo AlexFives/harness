@@ -1,0 +1,4 @@
+[pack]
+id = "frontend"
+kind = "direction"
+description = "React frontend: modules, state, UI, and Playwright."

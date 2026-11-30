@@ -1,0 +1,5 @@
+# Python syntax bans. Run: ast-grep scan --config sgconfig.yml src
+ruleDirs:
+  - rules
+utilDirs:
+  - utils

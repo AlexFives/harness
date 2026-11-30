@@ -1,0 +1,12 @@
+packs = ["spec-driven", "contract-first", "docs-quality"]
+
+[[targets]]
+dir = "backend"
+direction = "backend"
+language = "rust"
+
+[[targets]]
+dir = "frontend"
+direction = "frontend"
+language = "typescript"
+

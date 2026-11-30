@@ -1,0 +1,35 @@
+[tools]
+rust = { version = "1.100.0", profile = "minimal", components = "rustfmt,clippy" }
+node = "24.22.3"
+pnpm = "12.23.0"
+uv = "0.11.21"
+rumdl = "0.3.6"
+lychee = "0.24.2"
+vale = "3.28.1"
+"npm:@redocly/cli" = "2.83.0"
+"github:bnjbvr/cargo-machete" = "0.10.1"
+ast-grep = "0.51.2"
+
+[tasks.setup]
+description = "Install harness dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks."check:scripts"]
+description = "Type-check and test the sync scripts"
+run = ["pnpm run typecheck", "pnpm run test"]
+
+[tasks."check:packs"]
+description = "Validate pack manifests and skill frontmatter"
+run = "node scripts/doctor.ts --validate"
+
+[tasks."check:docs"]
+description = "Check harness documentation and pack prose"
+run = [
+    "rumdl check AGENTS.md README.md docs core languages directions practices profiles",
+    "vale --config=practices/spec-driven/files/.vale.ini AGENTS.md README.md docs core languages directions practices profiles",
+]
+
+[tasks.check]
+description = "Run harness checks"
+depends = ["check:packs", "check:scripts", "check:docs"]
+

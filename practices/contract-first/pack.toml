@@ -1,0 +1,7 @@
+[pack]
+id = "contract-first"
+kind = "practice"
+description = "TypeSpec as the HTTP contract source: OpenAPI, TS types, and server interface."
+
+[checks]
+tasks = ["contract:check"]

@@ -1,0 +1,4 @@
+[pack]
+id = "library"
+kind = "direction"
+description = "Library: public API, Result without wrappers, semver, and typing."

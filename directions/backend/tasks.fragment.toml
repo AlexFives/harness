@@ -1,0 +1,11 @@
+[tasks."backend:dev"]
+description = "Run the server"
+run = "cargo run --locked"
+
+[tasks."backend:check"]
+description = "Check the backend"
+depends = ["rust:check"]
+
+[tasks."backend:test"]
+description = "Run backend tests"
+depends = ["rust:test"]

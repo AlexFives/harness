@@ -1,0 +1,4 @@
+[tools]
+rust = { version = "1.100.0", profile = "minimal", components = "rustfmt,clippy" }
+"github:bnjbvr/cargo-machete" = "0.10.1"
+

@@ -1,0 +1,7 @@
+id: python-no-type-ignore-comment
+language: Python
+severity: error
+message: "A bare # type: ignore is banned; use # ty: ignore[rule] with a reason."
+rule:
+  kind: comment
+  regex: "#\\s*type:\\s*ignore"

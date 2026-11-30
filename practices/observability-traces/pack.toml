@@ -1,0 +1,4 @@
+[pack]
+id = "observability-traces"
+kind = "practice"
+description = "Traces: OpenTelemetry spans at boundaries, semantic attributes, and sampling."

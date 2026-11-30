@@ -1,0 +1,4 @@
+[pack]
+id = "testing"
+kind = "practice"
+description = "Testing: behavior, determinism, 90% coverage, and 80% mutations."

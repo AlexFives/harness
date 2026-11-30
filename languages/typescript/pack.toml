@@ -1,0 +1,7 @@
+[pack]
+id = "typescript"
+kind = "language"
+description = "TypeScript: strict types, Oxlint, Oxfmt, Knip, and node --test unit tests."
+
+[checks]
+tasks = ["ts:check"]

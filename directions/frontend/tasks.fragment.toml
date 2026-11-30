@@ -1,0 +1,19 @@
+[tasks."frontend:dev"]
+description = "Start the Vite dev server"
+run = "pnpm --dir {{dir}} run dev"
+
+[tasks."frontend:build"]
+description = "Build the frontend"
+run = "pnpm --dir {{dir}} run build"
+
+[tasks."frontend:check"]
+description = "Check the frontend"
+depends = ["ts:check"]
+
+[tasks."frontend:e2e"]
+description = "Run fast Playwright scenarios with a mocked API"
+run = "pnpm --dir {{dir}} run test:integration"
+
+[tasks."frontend:e2e:compose"]
+description = "Run Playwright scenarios against Compose"
+run = "pnpm --dir {{dir}} run test:integration:compose"

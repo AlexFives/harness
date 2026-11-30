@@ -1,0 +1,4 @@
+[pack]
+id = "backend"
+kind = "direction"
+description = "Backend: hexagonal architecture, ports, adapters, and test tiers."

@@ -1,0 +1,4 @@
+[pack]
+id = "observability-logs"
+kind = "practice"
+description = "Logs: structured JSON events at service boundaries without secrets or duplicates."
