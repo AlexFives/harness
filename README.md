@@ -37,7 +37,7 @@ harness checkout.
   observability. Observability blocks are independent and compose in any
   combination: `observability-logs`, `observability-metrics`,
   `observability-traces`. The 12-factor app methodology is the
-  `twelve-factor` pack.
+  `twelve-factor` pack, and CI workflow linting is the `ci` pack.
 - `profiles/` — ready-made pack sets for typical projects.
 - `scripts/` — `sync`, `compose`, `doctor`.
 

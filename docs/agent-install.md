@@ -91,7 +91,8 @@ the manifest. Profiles: `rust-ts-fullstack`, `rust-backend`,
 
 Add practices only when the project can satisfy their checks: `testing`,
 `observability-logs`, `observability-metrics`, `observability-traces`,
-`twelve-factor`.
+`twelve-factor`. Add `ci` when the project has GitHub Actions or GitLab CI
+workflows to lint.
 
 If `harness.toml` already exists, skip `init`, edit the file, and continue
 with the sync.

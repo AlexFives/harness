@@ -1,0 +1,4 @@
+[pack]
+id = "ci"
+kind = "practice"
+description = "CI: thin workflows over mise tasks, pinned actions, and workflow linting."

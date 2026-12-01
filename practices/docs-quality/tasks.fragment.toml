@@ -4,8 +4,13 @@ run = [
     "rumdl check README.md AGENTS.md docs",
     "vale README.md AGENTS.md docs",
     "lychee --offline --include-fragments -- README.md AGENTS.md docs",
+    "typos",
 ]
 
 [tasks."docs:links"]
 description = "Check external links in documentation"
 run = "lychee --include-fragments --exclude-loopback -- README.md AGENTS.md docs"
+
+[tasks."docs:typos"]
+description = "Check spelling with typos"
+run = "typos"

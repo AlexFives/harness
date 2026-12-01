@@ -6,6 +6,10 @@ uv = "0.11.21"
 rumdl = "0.3.6"
 lychee = "0.24.2"
 vale = "3.28.1"
+typos = "1.52.2"
+actionlint = "1.7.12"
+zizmor = "1.33.1"
+shellcheck = "0.11.0"
 "npm:@redocly/cli" = "2.83.0"
 "github:bnjbvr/cargo-machete" = "0.10.1"
 ast-grep = "0.51.2"
@@ -27,9 +31,21 @@ description = "Check harness documentation and pack prose"
 run = [
     "rumdl check AGENTS.md README.md docs core languages directions practices profiles",
     "vale --config=practices/spec-driven/files/.vale.ini AGENTS.md README.md docs core languages directions practices profiles",
+    "typos",
 ]
+
+[tasks."check:ci"]
+description = "Lint GitHub Actions workflows"
+run = [
+    "actionlint",
+    "zizmor .github/workflows",
+]
+
+[tasks."check:shell"]
+description = "Lint the contract script template with shellcheck"
+run = "shellcheck -s sh practices/contract-first/templates/generate.sh"
 
 [tasks.check]
 description = "Run harness checks"
-depends = ["check:packs", "check:scripts", "check:docs"]
+depends = ["check:packs", "check:scripts", "check:docs", "check:ci", "check:shell"]
 

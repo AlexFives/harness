@@ -1,0 +1,17 @@
+[tasks."ci:github"]
+description = "Lint GitHub Actions workflows"
+run = [
+    "actionlint",
+    "zizmor .github/workflows",
+]
+
+[tasks."ci:gitlab"]
+description = "Lint GitLab CI configuration"
+run = [
+    "yamllint .gitlab-ci.yml",
+    "glab ci lint",
+]
+
+[tasks."ci:shell"]
+description = "Lint POSIX sh scripts with shellcheck"
+run = "shellcheck -s sh scripts/*.sh"

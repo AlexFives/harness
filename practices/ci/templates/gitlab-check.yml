@@ -1,0 +1,20 @@
+stages:
+  - check
+
+check:
+  stage: check
+  image: ubuntu:24.04
+  variables:
+    MISE_VERSION: v2026.5.12
+  cache:
+    key: mise
+    paths:
+      - .mise
+  before_script:
+    - apt-get update && apt-get install -y curl git
+    - curl -fsSL https://mise.run | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - mise install
+  script:
+    - mise run harness:check
+    - mise run ci:gitlab

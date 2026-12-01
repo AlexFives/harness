@@ -5,6 +5,7 @@ set -eu
 # Without arguments it updates artifacts; with --check it compares them with
 # the source.
 
+# shellcheck disable=SC1007  # CDPATH= clears CDPATH for cd, not an empty assignment.
 contracts_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(dirname "$contracts_dir")
 crate_name=${HARNESS_CONTRACT_CRATE:-app-http-api}
