@@ -23,5 +23,6 @@ jobs:
         with:
           install: true
           cache: true
+      # Install project dependencies here, for example `mise run setup`.
       - run: mise run harness:check
       - run: mise run ci:github

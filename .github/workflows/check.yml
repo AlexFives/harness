@@ -23,4 +23,5 @@ jobs:
         with:
           install: true
           cache: true
+      - run: mise run setup
       - run: mise run check

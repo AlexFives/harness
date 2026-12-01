@@ -16,5 +16,6 @@ check:
     - export PATH="$HOME/.local/bin:$PATH"
     - mise install
   script:
+    # Install project dependencies here if the checks need them.
     - mise run harness:check
     - mise run ci:gitlab

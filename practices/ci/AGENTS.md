@@ -10,6 +10,7 @@ own.
 - Set `permissions: contents: read` unless the job needs more.
 - Set `concurrency` with `cancel-in-progress: true` for branch builds.
 - Cache the mise tool directory and the language caches: cargo, pnpm, uv.
+- Install project dependencies in a step before the checks.
 - Keep one job per repository until a matrix earns its cost.
 - Do not add CI-only scripts. Add a mise task and call it from the
   workflow.
