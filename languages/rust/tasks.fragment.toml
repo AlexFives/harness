@@ -14,6 +14,10 @@ run = "cargo clippy --locked --workspace --all-targets --all-features --no-deps 
 description = "Run Rust workspace tests"
 run = "cargo test --locked --workspace"
 
+[tasks."rust:deny"]
+description = "Check dependency advisories, licenses, bans, and sources"
+run = "cargo deny check"
+
 [tasks."rust:build"]
 description = "Build the Rust workspace"
 run = "cargo build --locked --workspace"

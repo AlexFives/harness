@@ -50,6 +50,10 @@ run = "yamllint .gitlab-ci.yml"
 description = "Lint the contract script template with shellcheck"
 run = "shellcheck -s sh practices/contract-first/templates/generate.sh"
 
+[tasks.audit]
+description = "Audit npm dependencies"
+run = "pnpm audit --audit-level high"
+
 [tasks.check]
 description = "Run harness checks"
 depends = ["check:packs", "check:scripts", "check:docs", "check:ci", "check:gitlab", "check:shell"]

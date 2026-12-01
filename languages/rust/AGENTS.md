@@ -8,6 +8,8 @@ and `Cargo.lock` resolves dependencies.
 - `mise run rust:fmt` — formatting.
 - `mise run rust:check` — formatting, Clippy, `cargo-machete`, tests.
 - `mise run rust:test` — workspace tests.
+- `mise run rust:deny` — dependency policy: advisories, licenses, bans, and
+  sources.
 - `mise exec -- cargo …` — a one-off command with the pinned toolchain.
 
 ### Errors
@@ -31,6 +33,13 @@ and `Cargo.lock` resolves dependencies.
 - Document the public API in rustdoc: input limits, errors, guarantees.
 - Widen visibility as needed; do not add `pub` without a reason.
 - Do not edit generated crates: change the contract or the postprocessing.
+
+### Dependencies
+
+- `cargo-deny` reads `deny.toml` from the repository root.
+- Run `rust:deny` on a schedule and before releases, not in the fast check.
+- A new license or source needs a deliberate `deny.toml` change.
+- Fix an advisory by upgrading; ignore only with a reason and an expiry.
 
 ### Tests
 

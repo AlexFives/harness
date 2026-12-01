@@ -5,3 +5,6 @@ description = "Rust: Cargo workspace, errors, async, rustdoc, and strict checks.
 
 [checks]
 tasks = ["rust:check"]
+
+[install]
+files = ["files"]

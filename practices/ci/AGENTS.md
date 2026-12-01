@@ -23,6 +23,8 @@ own.
 - `ci:shell` runs `shellcheck` in POSIX sh mode over `scripts/*.sh`.
 - Mutation runs, dependency audits, and container scans belong to
   scheduled jobs, not to every pull request.
+- Run a dependency audit in a separate workflow with a weekly cron and
+  `mise run audit`.
 
 ### Templates
 
