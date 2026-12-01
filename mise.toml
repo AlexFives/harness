@@ -48,7 +48,7 @@ run = "yamllint .gitlab-ci.yml"
 
 [tasks."check:shell"]
 description = "Lint the contract script template with shellcheck"
-run = "shellcheck -s sh practices/contract-first/templates/generate.sh"
+run = "shellcheck -s sh practices/contract-first/templates/generate.sh practices/containers/files/scripts/check_containers.sh practices/containers/files/scripts/check_compose.sh"
 
 [tasks.audit]
 description = "Audit npm dependencies"

@@ -1,0 +1,7 @@
+[tasks."containers:lint"]
+description = "Lint every Dockerfile with hadolint"
+run = "sh scripts/check_containers.sh"
+
+[tasks."containers:compose"]
+description = "Validate compose files with docker compose"
+run = "sh scripts/check_compose.sh"

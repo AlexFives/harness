@@ -1,0 +1,10 @@
+.git
+.gitignore
+target
+node_modules
+dist
+coverage
+.mise
+.env
+.env.*
+*.log

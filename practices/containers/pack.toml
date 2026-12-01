@@ -1,0 +1,10 @@
+[pack]
+id = "containers"
+kind = "practice"
+description = "Containers: Dockerfile and Compose rules, templates, and hadolint checks."
+
+[checks]
+tasks = ["containers:lint"]
+
+[install]
+files = ["files"]

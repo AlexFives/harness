@@ -93,7 +93,7 @@ Add practices only when the project can satisfy their checks: `testing`,
 `observability-logs`, `observability-metrics`, `observability-traces`,
 `twelve-factor`. Add `ci` when the project has GitHub Actions or GitLab CI
 workflows to lint. Add `security` for threat models, access control, and
-secret scanning.
+secret scanning. Add `containers` for Dockerfiles and Compose files.
 
 If `harness.toml` already exists, skip `init`, edit the file, and continue
 with the sync.

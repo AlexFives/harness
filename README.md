@@ -34,11 +34,12 @@ harness checkout.
   tests.
 - `directions/` — how a product layer is built: backend or frontend.
 - `practices/` — cross-stack practices: specs, contracts, documentation,
-  observability. Observability blocks are independent and compose in any
-  combination: `observability-logs`, `observability-metrics`,
-  `observability-traces`. The 12-factor app methodology is the
-  `twelve-factor` pack, CI workflow linting is the `ci` pack, and
-  threat models, access control, and secret scanning are the `security` pack.
+  observability, testing, CI, security, containers, and 12-factor.
+- Observability blocks are independent and compose in any combination:
+  `observability-logs`, `observability-metrics`, `observability-traces`.
+- The 12-factor methodology is `twelve-factor`; workflow linting is `ci`;
+  threat models and secret scanning are `security`; Dockerfile and Compose
+  rules are `containers`.
 - `profiles/` — ready-made pack sets for typical projects.
 - `scripts/` — `sync`, `compose`, `doctor`.
 
