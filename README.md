@@ -1,8 +1,9 @@
 # qarness
 
-Agentic development setup for Rust, TypeScript, and Python projects. The
-repository stores the process, language and direction rules, checks, and
-templates; projects receive them through `qarn sync`.
+Agentic development setup for software projects. The repository stores the
+process, language, and direction rules, checks, and templates; projects
+receive them through `qarn sync`. Rust, TypeScript, and Python packs ship
+today; more languages and directions follow.
 
 ## Install into a project
 
