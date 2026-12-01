@@ -4,6 +4,27 @@ Agentic development setup for Rust, TypeScript, and Python projects. The
 repository stores the process, language and direction rules, checks, and
 templates; projects receive them through `harness sync`.
 
+## Install into a project
+
+The harness writes rules, tool versions, tasks, and skills into an existing
+project. Copy this prompt into your coding agent and fill the placeholders:
+
+```text
+Install the agent harness from https://github.com/AlexFives/harness into this project.
+
+Targets: <directories and layers, e.g. Rust backend in backend/, TypeScript frontend in frontend/>
+Packs: <profile or pack list, e.g. rust-ts-fullstack plus observability-logs>
+Project language: <language for project docs, default English>
+
+Follow https://github.com/AlexFives/harness/blob/main/docs/agent-install.md.
+Preview with --check, review the diff, run the checks, and commit when they pass.
+```
+
+The agent guide in [docs/agent-install.md](docs/agent-install.md) covers
+prerequisites, target discovery, `harness.toml`, the sync preview, check
+requirements per pack, and the commit. The same steps work when you install
+by hand.
+
 ## Layers
 
 - `core/` — process: spec, contract, test, checks, agent roles.
