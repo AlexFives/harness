@@ -1,0 +1,7 @@
+[pack]
+id = "security"
+kind = "practice"
+description = "Security: threat models, access control, secrets, data, and negative tests."
+
+[checks]
+tasks = ["security:secrets"]

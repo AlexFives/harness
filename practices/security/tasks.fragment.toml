@@ -1,0 +1,3 @@
+[tasks."security:secrets"]
+description = "Scan the working tree for secrets with gitleaks"
+run = "gitleaks dir ."
