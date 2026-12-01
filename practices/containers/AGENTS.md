@@ -6,6 +6,8 @@ stdout, and one process per container.
 ### Images
 
 - Pin the base image tag; use a digest when the registry supports it.
+- Base images may come from an internal registry; pin them and record the
+  source.
 - Build in stages; keep compilers and dev dependencies out of the runtime.
 - Prefer a minimal runtime base: distroless or a slim distribution.
 - Run as a non-root user with a fixed UID.
