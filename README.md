@@ -1,31 +1,31 @@
-# Harness
+# qarness
 
 Agentic development setup for Rust, TypeScript, and Python projects. The
 repository stores the process, language and direction rules, checks, and
-templates; projects receive them through `harness sync`.
+templates; projects receive them through `qarn sync`.
 
 ## Install into a project
 
-The harness writes rules, tool versions, tasks, and skills into an existing
+The qarness writes rules, tool versions, tasks, and skills into an existing
 project. Copy this prompt into your coding agent and fill the placeholders:
 
 ```text
-Install the agent harness from https://github.com/AlexFives/harness into this project using the CLI from https://github.com/AlexFives/harness-cli.
+Install qarness from https://github.com/AlexFives/qarness into this project using the CLI from https://github.com/AlexFives/qarness-cli.
 
 Targets: <directories and layers, e.g. Rust backend in backend/, TypeScript frontend in frontend/>
 Packs: <profile or pack list, e.g. rust-ts-fullstack plus observability-logs>
 Project language: <language for project docs, default English>
 
-Follow https://github.com/AlexFives/harness/blob/main/docs/agent-install.md.
+Follow https://github.com/AlexFives/qarness/blob/main/docs/agent-install.md.
 Preview with --check, review the diff, run the checks, and commit when they pass.
 ```
 
 The agent guide in [docs/agent-install.md](docs/agent-install.md) covers the
-CLI install, the pinned harness checkout, `init` from a profile or explicit
+CLI install, the pinned qarness checkout, `init` from a profile or explicit
 targets, the sync preview, check requirements per pack, and the commit. The
 same steps work when you install by hand. The CLI lives in
-[harness-cli](https://github.com/AlexFives/harness-cli) and reads packs from a
-harness checkout.
+[qarness-cli](https://github.com/AlexFives/qarness-cli) and reads packs from a
+qarness checkout.
 
 ## Layers
 
@@ -71,10 +71,10 @@ rules, and the root `AGENTS.md` from `core` and practices.
 ```text
 mise install                 # tools from mise.toml
 mise run setup               # script dependencies
-mise run check               # harness checks
-harness sync --project ../project --repo . --check
-harness sync --project ../project --repo .
-harness doctor --repo .
+mise run check               # qarness checks
+qarn sync --project ../project --repo . --check
+qarn sync --project ../project --repo .
+qarn doctor --repo .
 ```
 
 `sync` updates only managed blocks between `<!-- harness:begin ... -->` and

@@ -1,9 +1,9 @@
-# Installing the harness into a project
+# Installing qarness into a project
 
 Instructions for a coding agent. The install syncs rules, tasks, and skills
 into an existing project and leaves application code unchanged. Use the
-[harness CLI](https://github.com/AlexFives/harness-cli); the Node scripts in
-this repository remain for harness development.
+[qarness CLI](https://github.com/AlexFives/qarness-cli); the Node scripts in
+this repository remain for qarness development.
 
 ## Inputs
 
@@ -13,7 +13,7 @@ Collect these inputs before changing files:
 | --- | --- |
 | Targets | directory, direction (`backend`, `frontend`, `cli`, `library`), language (`rust`, `typescript`, `python`) |
 | Packs | a profile from `profiles/` or an explicit pack list |
-| Project language | language for project docs; harness packs stay English |
+| Project language | language for project docs; qarness packs stay English |
 | Harness revision | commit SHA to pin |
 
 v0 allows one target per language. A root target uses `dir = "."`.
@@ -31,18 +31,18 @@ v0 allows one target per language. A root target uses `dir = "."`.
 - List top-level directories and language manifests: `Cargo.toml`,
   `package.json`, `pyproject.toml`.
 - Read an existing `AGENTS.md` and `mise.toml` before editing anything.
-- Search for `<!-- harness:begin` markers. Their presence means the harness
+- Search for `<!-- harness:begin` markers. Their presence means qarness
   is already installed, and sync updates it instead of installing fresh.
 - Check that `README.md` exists and create a minimal one if it does not.
 
-### 2. Get the harness checkout
+### 2. Get the qarness checkout
 
-The CLI reads packs from a harness checkout.
+The CLI reads packs from a qarness checkout.
 
 ```sh
-git clone https://github.com/AlexFives/harness ../harness
-git -C ../harness checkout <commit>
-git -C ../harness rev-parse HEAD
+git clone https://github.com/AlexFives/qarness ../qarness
+git -C ../qarness checkout <commit>
+git -C ../qarness rev-parse HEAD
 ```
 
 Keep the checkout outside the project. Record the printed SHA for the report.
@@ -51,22 +51,22 @@ Prefer a pinned commit over a moving branch.
 ### 3. Install the CLI
 
 ```sh
-cargo install --git https://github.com/AlexFives/harness-cli --locked
-harness --version
+cargo install --git https://github.com/AlexFives/qarness-cli --locked
+qarn --version
 ```
 
 Without a global Rust toolchain, run the install through mise from the
-harness checkout:
+qarness checkout:
 
 ```sh
-cd ../harness
-mise x -- cargo install --git https://github.com/AlexFives/harness-cli --locked
+cd ../qarness
+mise x -- cargo install --git https://github.com/AlexFives/qarness-cli --locked
 ```
 
-Pass `--repo <harness>` to each command, or set `HARNESS_REPO` once:
+Pass `--repo <qarness>` to each command, or set `HARNESS_REPO` once:
 
 ```sh
-export HARNESS_REPO="$(cd ../harness && pwd)"
+export HARNESS_REPO="$(cd ../qarness && pwd)"
 ```
 
 ### 4. Initialize harness.toml
@@ -74,13 +74,13 @@ export HARNESS_REPO="$(cd ../harness && pwd)"
 From a profile:
 
 ```sh
-harness init --project <project> --repo <harness> --profile rust-ts-fullstack
+qarn init --project <project> --repo <qarness> --profile rust-ts-fullstack
 ```
 
 With explicit packs and targets:
 
 ```sh
-harness init --project <project> --repo <harness> \
+qarn init --project <project> --repo <qarness> \
   --pack spec-driven --pack observability-logs \
   --target backend:backend:rust
 ```
@@ -101,7 +101,7 @@ with the sync.
 ### 5. Preview the sync
 
 ```sh
-harness sync --project <project> --repo <harness> --check
+qarn sync --project <project> --repo <qarness> --check
 ```
 
 The command lists created and updated files, writes nothing, and exits 1
@@ -111,13 +111,13 @@ the list to the user.
 To preview one rules file:
 
 ```sh
-harness compose --project <project> --repo <harness> --target backend
+qarn compose --project <project> --repo <qarness> --target backend
 ```
 
 ### 6. Sync
 
 ```sh
-harness sync --project <project> --repo <harness>
+qarn sync --project <project> --repo <qarness>
 ```
 
 ### 7. Review the result
@@ -164,20 +164,20 @@ it.
 ### 10. Verify idempotency
 
 ```sh
-harness check --project <project> --repo <harness>
+qarn check --project <project> --repo <qarness>
 ```
 
-Expect `harness: project matches packs` and exit code 0.
+Expect `qarn: project matches packs` and exit code 0.
 
 ### 11. Commit
 
 Commit the synced files: `AGENTS.md`, target `AGENTS.md` files, `mise.toml`,
-`.agents/skills`, and copied configs. Do not commit the harness checkout.
-Mention the harness revision in the commit message.
+`.agents/skills`, and copied configs. Do not commit the qarness checkout.
+Mention the qarness revision in the commit message.
 
 ## Rules
 
-- Prefer the CLI over the Node scripts; the scripts stay for harness
+- Prefer the CLI over the Node scripts; the scripts stay for qarness
   development.
 - Harness packs are English. Project files use the language the user chose,
   with English as the default.
@@ -188,9 +188,9 @@ Mention the harness revision in the commit message.
 
 ## Troubleshooting
 
-- `No .../harness.toml` — run `harness init --profile <name>`.
-- `No harness repository found` — pass `--repo` or set `HARNESS_REPO`.
-- `harness: command not found` — install the CLI and add the cargo bin
+- `No .../qarness.toml` — run `qarn init --profile <name>`.
+- `No qarness repository found` — pass `--repo` or set `HARNESS_REPO`.
+- `qarn: command not found` — install the CLI and add the cargo bin
   directory to `PATH`.
 - `Task ... is already declared` — rename the project task or drop the pack.
 - `Tool ... is already set in the project` — sync keeps the project version;
@@ -200,4 +200,4 @@ Mention the harness revision in the commit message.
 - `no config file found` from vale — add `spec-driven` or provide a
   `.vale.ini`.
 - Cargo fails on an old toolchain — install Rust 1.100, for example with
-  `mise install rust` in the harness checkout.
+  `mise install rust` in the qarness checkout.
