@@ -1,7 +1,9 @@
 # Installing the harness into a project
 
 Instructions for a coding agent. The install syncs rules, tasks, and skills
-into an existing project and leaves application code unchanged.
+into an existing project and leaves application code unchanged. Use the
+[harness CLI](https://github.com/AlexFives/harness-cli); the Node scripts in
+this repository remain for harness development.
 
 ## Inputs
 
@@ -19,7 +21,8 @@ v0 allows one target per language. A root target uses `dir = "."`.
 ## Prerequisites
 
 - git and network access to GitHub.
-- mise, or Node.js 24 with pnpm 12.
+- Rust 1.100 or newer for the CLI.
+- mise in the project for the checks.
 
 ## Steps
 
@@ -32,7 +35,9 @@ v0 allows one target per language. A root target uses `dir = "."`.
   is already installed, and sync updates it instead of installing fresh.
 - Check that `README.md` exists and create a minimal one if it does not.
 
-### 2. Clone the harness
+### 2. Get the harness checkout
+
+The CLI reads packs from a harness checkout.
 
 ```sh
 git clone https://github.com/AlexFives/harness ../harness
@@ -43,41 +48,58 @@ git -C ../harness rev-parse HEAD
 Keep the checkout outside the project. Record the printed SHA for the report.
 Prefer a pinned commit over a moving branch.
 
-### 3. Install harness dependencies
+### 3. Install the CLI
+
+```sh
+cargo install --git https://github.com/AlexFives/harness-cli --locked
+harness --version
+```
+
+Without a global Rust toolchain, run the install through mise from the
+harness checkout:
 
 ```sh
 cd ../harness
-mise install
-mise run setup
+mise x -- cargo install --git https://github.com/AlexFives/harness-cli --locked
 ```
 
-Without mise, install Node.js 24 and pnpm 12, then run
-`pnpm install --frozen-lockfile`.
+Pass `--repo <harness>` to each command, or set `HARNESS_REPO` once:
 
-### 4. Write harness.toml
-
-Copy a profile from `profiles/` or write the manifest by hand:
-
-```toml
-packs = ["spec-driven", "contract-first", "docs-quality"]
-
-[[targets]]
-dir = "backend"
-direction = "backend"
-language = "rust"
+```sh
+export HARNESS_REPO="$(cd ../harness && pwd)"
 ```
 
-Available profiles: `rust-ts-fullstack`, `rust-backend`,
+### 4. Initialize harness.toml
+
+From a profile:
+
+```sh
+harness init --project <project> --repo <harness> --profile rust-ts-fullstack
+```
+
+With explicit packs and targets:
+
+```sh
+harness init --project <project> --repo <harness> \
+  --pack spec-driven --pack observability-logs \
+  --target backend:backend:rust
+```
+
+`init` writes `harness.toml` and runs `sync`; add `--no-sync` to write only
+the manifest. Profiles: `rust-ts-fullstack`, `rust-backend`,
 `ts-react-frontend`, `python-backend`, `python-cli`, `python-lib`.
 
 Add practices only when the project can satisfy their checks: `testing`,
 `observability-logs`, `observability-metrics`, `observability-traces`,
 `twelve-factor`.
 
+If `harness.toml` already exists, skip `init`, edit the file, and continue
+with the sync.
+
 ### 5. Preview the sync
 
 ```sh
-node scripts/sync.ts --project <project> --check
+harness sync --project <project> --repo <harness> --check
 ```
 
 The command lists created and updated files, writes nothing, and exits 1
@@ -87,13 +109,13 @@ the list to the user.
 To preview one rules file:
 
 ```sh
-node scripts/compose.ts --project <project> --target backend
+harness compose --project <project> --repo <harness> --target backend
 ```
 
 ### 6. Sync
 
 ```sh
-node scripts/sync.ts --project <project>
+harness sync --project <project> --repo <harness>
 ```
 
 ### 7. Review the result
@@ -140,7 +162,7 @@ it.
 ### 10. Verify idempotency
 
 ```sh
-node scripts/sync.ts --project <project> --check
+harness check --project <project> --repo <harness>
 ```
 
 Expect `harness: project matches packs` and exit code 0.
@@ -153,6 +175,8 @@ Mention the harness revision in the commit message.
 
 ## Rules
 
+- Prefer the CLI over the Node scripts; the scripts stay for harness
+  development.
 - Harness packs are English. Project files use the language the user chose,
   with English as the default.
 - Do not edit managed blocks by hand; change `harness.toml` or the pack and
@@ -162,7 +186,10 @@ Mention the harness revision in the commit message.
 
 ## Troubleshooting
 
-- `No .../harness.toml` — create the manifest from a profile.
+- `No .../harness.toml` — run `harness init --profile <name>`.
+- `No harness repository found` — pass `--repo` or set `HARNESS_REPO`.
+- `harness: command not found` — install the CLI and add the cargo bin
+  directory to `PATH`.
 - `Task ... is already declared` — rename the project task or drop the pack.
 - `Tool ... is already set in the project` — sync keeps the project version;
   confirm the pin with the user.
@@ -170,5 +197,5 @@ Mention the harness revision in the commit message.
   `docs-quality`.
 - `no config file found` from vale — add `spec-driven` or provide a
   `.vale.ini`.
-- Node below 24 fails on `.ts` scripts — install Node 24, preferably through
-  mise.
+- Cargo fails on an old toolchain — install Rust 1.100, for example with
+  `mise install rust` in the harness checkout.
