@@ -25,6 +25,11 @@ prerequisites, target discovery, `harness.toml`, the sync preview, check
 requirements per pack, and the commit. The same steps work when you install
 by hand.
 
+A standalone Rust CLI for the same install lives in
+[harness-cli](https://github.com/AlexFives/harness-cli). It reads packs from a
+harness checkout and provides `init`, `sync`, `check`, `compose`, and
+`doctor`.
+
 ## Layers
 
 - `core/` — process: spec, contract, test, checks, agent roles.
