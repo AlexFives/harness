@@ -9,6 +9,7 @@ vale = "3.28.1"
 typos = "1.52.2"
 actionlint = "1.7.12"
 zizmor = "1.33.1"
+yamllint = "1.38.0"
 shellcheck = "0.11.0"
 "npm:@redocly/cli" = "2.83.0"
 "github:bnjbvr/cargo-machete" = "0.10.1"
@@ -41,11 +42,15 @@ run = [
     "zizmor .github/workflows",
 ]
 
+[tasks."check:gitlab"]
+description = "Lint the GitLab CI configuration"
+run = "yamllint .gitlab-ci.yml"
+
 [tasks."check:shell"]
 description = "Lint the contract script template with shellcheck"
 run = "shellcheck -s sh practices/contract-first/templates/generate.sh"
 
 [tasks.check]
 description = "Run harness checks"
-depends = ["check:packs", "check:scripts", "check:docs", "check:ci", "check:shell"]
+depends = ["check:packs", "check:scripts", "check:docs", "check:ci", "check:gitlab", "check:shell"]
 

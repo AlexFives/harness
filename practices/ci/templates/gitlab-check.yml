@@ -1,3 +1,4 @@
+---
 stages:
   - check
 
@@ -5,7 +6,8 @@ check:
   stage: check
   image: ubuntu:24.04
   variables:
-    MISE_VERSION: v2026.5.12
+    MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
+    MISE_VERSION: v2026.11.16
   cache:
     key: mise
     paths:
@@ -18,4 +20,4 @@ check:
   script:
     # Install project dependencies here if the checks need them.
     - mise run harness:check
-    - mise run ci:gitlab
+    - mise run ci:gitlab:yaml
